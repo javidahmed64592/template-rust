@@ -4,7 +4,6 @@ version = "0.1.0"
 description = "A template for creating Rust applications."
 edition = "2024"
 repository = "https://github.com/javidahmed64592/template-rust"
-homepage = "https://github.com/javidahmed64592/template-rust"
 license = "MIT"
 authors = ["Javid Ahmed <javidahmed@icloud.com>"]
 

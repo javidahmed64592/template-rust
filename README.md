@@ -26,7 +26,7 @@ This repository can be used as a template for a Rust application.
 ## Implementation Guide
 
 1. Select **Use this template** on GitHub, and clone the new repository.
-2. In `Cargo.toml`, change `name`, `description`, `repository` and `homepage`.
+2. In `Cargo.toml`, change `name`, `description` and `repository`.
 3. In `wix/main.wxs`, replace `template_rust`, the description and the repository link with your own. This file describes the Windows installer.
 4. Run `uuidgen | tr a-z A-Z` twice to make two new IDs. Use them for `upgrade-guid` and `path-guid` in `Cargo.toml`, and for the matching `UpgradeCode` and `Path` component in `wix/main.wxs`. Windows uses these IDs to tell applications apart, so **two applications that share them replace each other when installed.**
 5. Run `dist generate --check` and `cargo build` to check the changes. The build also updates `Cargo.lock`.
