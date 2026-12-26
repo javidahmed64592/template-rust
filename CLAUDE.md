@@ -2,6 +2,7 @@
 
 A GitHub template for Rust applications, with CI, documentation and release installers set up.
 [rust-base-server](https://github.com/javidahmed64592/rust-base-server) follows the same layout and has its own copies of these files. Nothing updates them automatically, so copy changes across by hand.
+The workflows use the shared actions in [actions-template-rust](https://github.com/javidahmed64592/actions-template-rust) at `@main`, so change what a job does there.
 
 ## Layout
 
@@ -16,7 +17,7 @@ A GitHub template for Rust applications, with CI, documentation and release inst
 - **`.github/workflows/release.yml` is generated.** Change `dist-workspace.toml` and run `dist generate` instead of editing it. CI fails if they don't match.
 - **The IDs in `Cargo.toml` and `wix/main.wxs` must match,** and every project needs its own. Windows treats applications with the same IDs as one application.
 - **Pushing a version tag publishes a release.** Merging doesn't.
-- **The jobs `validate`, `build-docs` and `plan` are required checks on GitHub.** Renaming one blocks every pull request.
+- **The job names in `.github/workflows/` are required checks on GitHub,** and the same in every Rust repository. Renaming one blocks every pull request. The rulesets are in [actions-template-rust](https://github.com/javidahmed64592/actions-template-rust).
 
 ## Commands
 

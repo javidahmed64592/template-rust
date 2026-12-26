@@ -7,32 +7,58 @@ on:
   pull_request:
 
 jobs:
-  validate:
+  rust-validate:
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: javidahmed64592/actions-template-rust/actions/setup/setup-rust@main
+      - uses: javidahmed64592/actions-template-rust/actions/ci/rust-validate@main
 
+  rust-code-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: javidahmed64592/actions-template-rust/actions/setup/setup-rust@main
+      - uses: javidahmed64592/actions-template-rust/actions/ci/rust-code-check@main
+
+  rust-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: javidahmed64592/actions-template-rust/actions/setup/setup-rust@main
+      - uses: javidahmed64592/actions-template-rust/actions/ci/rust-tests@main
+
+  rust-security-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: javidahmed64592/actions-template-rust/actions/setup/setup-rust@main
+      - uses: javidahmed64592/actions-template-rust/actions/ci/rust-security-check@main
+
+  npm-code-check:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
 
-      - name: Install Rust
-        uses: actions-rust-lang/setup-rust-toolchain@v1
+      - uses: javidahmed64592/actions-template-rust/actions/setup/check-frontend-exists@main
+        id: check-frontend-exists
 
-      - name: Install cargo-deny
-        run: cargo install cargo-deny --locked
+      - uses: javidahmed64592/actions-template-rust/actions/setup/setup-node@main
+        if: steps.check-frontend-exists.outputs.exists == 'true'
 
-      - name: Deny check
-        run: cargo deny check
+      - uses: javidahmed64592/actions-template-rust/actions/ci/npm-code-check@main
+        if: steps.check-frontend-exists.outputs.exists == 'true'
 
-      - name: Format check
-        run: cargo fmt --check
+  npm-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
 
-      - name: Type + compile check
-        run: cargo check --all-targets
+      - uses: javidahmed64592/actions-template-rust/actions/setup/check-frontend-exists@main
+        id: check-frontend-exists
 
-      - name: Lint code
-        run: cargo clippy --all-targets -- -D warnings
+      - uses: javidahmed64592/actions-template-rust/actions/setup/setup-node@main
+        if: steps.check-frontend-exists.outputs.exists == 'true'
 
-      - name: Run tests
-        run: cargo test
-
-      - name: Build release
-        run: cargo build --release
+      - uses: javidahmed64592/actions-template-rust/actions/ci/npm-tests@main
+        if: steps.check-frontend-exists.outputs.exists == 'true'
